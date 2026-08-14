@@ -28,6 +28,9 @@ describe('avatar export', () => {
     )
     expect(payload).not.toHaveProperty('frames')
     expect(payload.avatar.name).toBe('Strobi')
+    expect(Object.values(payload.expressions).every(expression => !expression.semanticKey)).toBe(
+      true
+    )
   })
 
   it('generates a standalone JavaScript module without a Web Component', () => {
